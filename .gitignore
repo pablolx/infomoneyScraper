@@ -1,0 +1,28 @@
+# Ambiente virtual
+venv/
+.env
+*.pyc
+__pycache__/
+
+# PyCharm
+.idea/
+
+# Arquivos temporários
+*.log
+*.tmp
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos de saída
+*.xlsx
+*.csv
+*.json
+*.db
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Configurações pessoais
+*.code-workspace
