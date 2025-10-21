@@ -1,4 +1,6 @@
 import requests
+import pandas as pd
+
 from bs4 import BeautifulSoup
 
 
@@ -12,5 +14,16 @@ def noticias_infomoney():
         titulo = item.select_one('h2').get_text(strip=True)
         link = item.select_one('a')['href']
         noticias.append({'Título': titulo, 'Link': link})
+
+    print(f'iniciando script:')
+    print(f'url: {url}\n'
+          f'Total de notícias encontradas: {len(noticias)}')
     return noticias
 
+def criar_csv(data_frame):
+    if data_frame is None or len(data_frame) == 0:
+        print("Nenhuma notícia encontrada.")
+    else:
+        df = pd.DataFrame(data_frame)
+        df.to_excel('noticias_infomoney.xlsx', index=False)
+        print("Dados salvos em noticias_infomoney.xlsx")
